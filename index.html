@@ -3,74 +3,25 @@
 <head>
 <meta charset="utf-8">
 <title>My media</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.github.com; img-src 'self' data: https://image.tmdb.org; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' blob:; connect-src https://api.github.com; img-src 'self' data: https://image.tmdb.org; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%233b5f8a' d='M1 3h14v10H1z'/%3E%3Cpath fill='white' d='M6 5l5 3-5 3z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=c3c9347b">
-<script src="many.js?v=c3c9347b" defer></script>
-<script src="marks.js?v=c3c9347b" defer></script>
-<script src="app.js?v=c3c9347b" defer></script>
+<link rel="stylesheet" href="style.css?v=496bb7d9">
+<script src="app.js?v=496bb7d9" defer></script>
 </head>
 <body>
-<header>
-  <h1>My media</h1>
-  <nav id="nav" hidden aria-label="Show"><button data-view="all">Library</button><button data-view="review">Review</button><button data-view="marked">Marked</button><button data-view="phone">On iPhone</button></nav>
-</header>
 <main>
+  <h1>My media</h1>
   <form id="setup" hidden>
     <p>Paste your access key once. It stays on this device.</p>
     <label for="key">Access key</label>
     <input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
-    <p id="bad" class="problem" role="alert"></p>
-    <button>Open my media</button>
+    <p id="bad" role="alert"></p>
+    <button>Open</button>
   </form>
-  <p id="loading" role="status" hidden>Loading your media…</p>
-  <div id="media" hidden>
-    <form id="filters">
-      <input type="search" name="q" placeholder="Title" aria-label="Search" autocomplete="off">
-      <button type="button" id="toggle" aria-expanded="false" aria-controls="row">Filters and sorting</button>
-      <div class="row" id="row">
-        <label>Kind <select name="kind"></select></label>
-        <div class="field"><span>Spoken</span><details class="many" data-name="spoken"><summary aria-label="Spoken"></summary><div></div></details></div>
-        <div class="field"><span>Subtitles</span><details class="many" data-name="subtitles"><summary aria-label="Subtitles"></summary><div></div></details></div>
-        <div class="field"><span>Genre</span><details class="many" data-name="genre"><summary aria-label="Genre"></summary><div></div></details></div>
-        <label>Watched <select name="watched"></select></label>
-        <label>What I thought <select name="verdict"></select></label>
-        <label>Drive <select name="drive"></select></label>
-        <label>Sort by <select name="sort"><option value="title">Title</option><option value="year">Newest</option><option value="old">Oldest</option><option value="short">Shortest</option><option value="large">Largest</option><option value="best">Best score</option></select></label>
-        <button type="reset">Clear</button>
-      </div>
-    </form>
-    <section id="listed">
-      <p id="count" role="status"></p>
-      <ol id="list"></ol>
-      <button type="button" id="more" hidden>Show more</button>
-      <p id="none" class="soft"></p>
-    </section>
-    <section id="review" hidden>
-      <div class="row open">
-        <label>Question <select id="question"><option value="seen">1. Have I watched it?</option><option value="verdict">2. What did I think of it?</option><option value="finer">3. And how much?</option><option value="ten">4. Is it a 10?</option></select></label>
-        <label>Show <select id="which"></select></label>
-      </div>
-      <progress id="done" aria-label="Answered"></progress>
-      <article id="card">
-        <div id="poster"></div>
-        <div><p id="place" class="facts"></p><h2 id="name"></h2><p id="season"></p><p id="about" class="facts"></p></div>
-        <p id="text"></p>
-      </article>
-      <p id="empty" class="soft"></p>
-      <div id="bar">
-        <p id="said" role="status"><span></span> <button type="button" id="undo">Undo</button></p>
-        <div id="keys" class="choices"></div>
-        <div id="steps"><button type="button" id="back">← Back</button><button type="button" id="skip">Skip →</button></div>
-      </div>
-    </section>
-  </div>
-  <p id="credit" class="soft" hidden>★ is the score on IMDb, and for anime also on MyAnimeList. Posters come from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
-  <button type="button" id="forget" hidden>Remove the access key from this device</button>
+  <p id="loading" role="status" hidden>Opening…</p>
 </main>
-<footer id="foot" hidden><div><span><b id="sum"></b><span id="connect" class="facts"></span></span><span id="save" role="status">Connecting…</span></div></footer>
 </body>
 </html>
